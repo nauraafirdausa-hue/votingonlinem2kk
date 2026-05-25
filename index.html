@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sistem E-Voting Sekolah Digital - Platform voting modern, aman, dan transparan untuk pemilihan OSIS, ketua kelas, dan event sekolah.">
+    <title>E-Voting Sekolah Digital | Platform Voting Modern</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%237096d1'/><path d='M8 16l4 4 12-12' stroke='white' stroke-width='3' fill='none' stroke-linecap='round'/></svg>">
+    <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+
+<!-- Background Orbs -->
+<div class="bg-orbs">
+    <div class="orb orb--1"></div>
+    <div class="orb orb--2"></div>
+    <div class="orb orb--3"></div>
+</div>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="home-nav" id="homeNav">
+    <a href="#" class="nav-brand">
+        <div class="nav-logo">
+            <svg width="22" height="22" viewBox="0 0 40 40" fill="none"><path d="M8 20l8 8 16-16" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        E-Voting Sekolah
+    </a>
+    <div class="nav-links">
+        <a href="#features">Fitur</a>
+        <a href="#cara-kerja">Cara Kerja</a>
+        <a href="#voting-types">Jenis Voting</a>
+    </div>
+    <a href="login.html" class="nav-cta">Masuk &rarr;</a>
+    <button class="nav-menu-btn" onclick="document.querySelector('.nav-links').classList.toggle('show')" aria-label="Menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+    <div class="hero-inner">
+        <div class="hero-badge"><span class="pulse"></span> Platform Voting #1 untuk Sekolah</div>
+        <h1>Suaramu, <span class="gradient">Masa Depan</span> Sekolah Kita</h1>
+        <p class="hero-sub">Platform voting digital modern, aman, dan transparan untuk pemilihan OSIS, ketua kelas, sekretaris, bendahara, dan berbagai event sekolah lainnya.</p>
+        <div class="hero-btns">
+            <a href="login.html" class="btn-hero primary">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>
+                Mulai Voting Sekarang
+            </a>
+            <a href="#cara-kerja" class="btn-hero outline">Pelajari Lebih Lanjut</a>
+        </div>
+        <div class="hero-stats">
+            <div><div class="hero-stat-num">500+</div><div class="hero-stat-label">Siswa Aktif</div></div>
+            <div><div class="hero-stat-num">12</div><div class="hero-stat-label">Voting Selesai</div></div>
+            <div><div class="hero-stat-num">99%</div><div class="hero-stat-label">Tingkat Partisipasi</div></div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FEATURES ===== -->
+<section class="section" id="features">
+    <div class="section-inner">
+        <div class="section-header">
+            <div class="section-label">Fitur Unggulan</div>
+            <h2 class="section-title">Semua yang Kamu Butuhkan untuk Voting</h2>
+            <p class="section-desc">Dirancang khusus untuk kebutuhan sekolah modern dengan keamanan dan kemudahan penggunaan terbaik.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon fi-blue">🔐</div>
+                <h3>Aman & Terenkripsi</h3>
+                <p>Setiap suara dilindungi dengan enkripsi. Privasi pemilih dijaga dengan ketat.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon fi-green">⚡</div>
+                <h3>Real-time Voting</h3>
+                <p>Proses voting instan tanpa menunggu. Hasil langsung tercatat secara otomatis.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon fi-purple">📱</div>
+                <h3>Mobile Friendly</h3>
+                <p>Voting dari mana saja — HP, tablet, atau laptop. Responsive di semua perangkat.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon fi-orange">🗳️</div>
+                <h3>One Vote Policy</h3>
+                <p>Satu siswa satu suara. Sistem mencegah voting ganda secara otomatis.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon fi-pink">🎨</div>
+                <h3>UI Modern</h3>
+                <p>Tampilan profesional ala dashboard SaaS premium. Nyaman dan mudah digunakan.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon fi-cyan">📊</div>
+                <h3>Dashboard Interaktif</h3>
+                <p>Pantau status voting, deadline, dan partisipasi dalam satu tampilan dashboard.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CARA KERJA ===== -->
+<section class="section" id="cara-kerja">
+    <div class="section-inner">
+        <div class="section-header">
+            <div class="section-label">Cara Kerja</div>
+            <h2 class="section-title">Voting Semudah 4 Langkah</h2>
+            <p class="section-desc">Proses yang simpel, cepat, dan transparan untuk semua siswa.</p>
+        </div>
+        <div class="steps-row">
+            <div class="step-card">
+                <div class="step-num">1</div>
+                <h3>Login</h3>
+                <p>Masuk dengan NIS dan password yang telah diberikan sekolah.</p>
+                <span class="step-arrow">→</span>
+            </div>
+            <div class="step-card">
+                <div class="step-num">2</div>
+                <h3>Pilih Voting</h3>
+                <p>Lihat daftar voting aktif di dashboard dan pilih yang ingin diikuti.</p>
+                <span class="step-arrow">→</span>
+            </div>
+            <div class="step-card">
+                <div class="step-num">3</div>
+                <h3>Pilih Kandidat</h3>
+                <p>Lihat profil kandidat dan pilih yang terbaik menurutmu.</p>
+                <span class="step-arrow">→</span>
+            </div>
+            <div class="step-card">
+                <div class="step-num">4</div>
+                <h3>Selesai!</h3>
+                <p>Suaramu tersimpan aman. Terima kasih telah berpartisipasi!</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== JENIS VOTING ===== -->
+<section class="section" id="voting-types">
+    <div class="section-inner">
+        <div class="section-header">
+            <div class="section-label">Jenis Voting</div>
+            <h2 class="section-title">Voting untuk Segala Kebutuhan Sekolah</h2>
+            <p class="section-desc">Dari pemilihan OSIS hingga event sekolah, semua bisa dilakukan di sini.</p>
+        </div>
+        <div class="types-grid">
+            <div class="type-card"><div class="type-icon">🏛️</div><div><h4>Ketua OSIS</h4><p>Pemilihan ketua organisasi siswa intra sekolah.</p></div></div>
+            <div class="type-card"><div class="type-icon">🤝</div><div><h4>Wakil Ketua OSIS</h4><p>Pemilihan wakil ketua sebagai pendamping OSIS.</p></div></div>
+            <div class="type-card"><div class="type-icon">👨‍🎓</div><div><h4>Ketua Kelas</h4><p>Pemilihan ketua kelas per rombongan belajar.</p></div></div>
+            <div class="type-card"><div class="type-icon">📝</div><div><h4>Sekretaris Kelas</h4><p>Pemilihan sekretaris untuk administrasi kelas.</p></div></div>
+            <div class="type-card"><div class="type-icon">💰</div><div><h4>Bendahara Kelas</h4><p>Pemilihan bendahara untuk pengelolaan keuangan.</p></div></div>
+            <div class="type-card"><div class="type-icon">🎉</div><div><h4>Event Sekolah</h4><p>Voting tema, keputusan, dan event-event sekolah.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta-section">
+    <div class="cta-box">
+        <h2>Siap Memberikan Suaramu?</h2>
+        <p>Login sekarang dan ikuti voting yang sedang berlangsung. Suaramu sangat berarti!</p>
+        <a href="login.html" class="btn-hero primary">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>
+            Masuk Sekarang
+        </a>
+    </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="home-footer">
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <div class="nav-logo" style="width:28px;height:28px;border-radius:8px">
+                <svg width="14" height="14" viewBox="0 0 40 40" fill="none"><path d="M8 20l8 8 16-16" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            E-Voting Sekolah Digital
+        </div>
+        <p class="footer-copy">&copy; 2026 E-Voting Sekolah Digital. All rights reserved.</p>
+        <div class="footer-links">
+            <a href="#">Kebijakan Privasi</a>
+            <a href="#">Bantuan</a>
+            <a href="#">Kontak</a>
+        </div>
+    </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<!-- Scroll effect for navbar -->
+<script>
+window.addEventListener('scroll', () => {
+    document.getElementById('homeNav').classList.toggle('scrolled', window.scrollY > 50);
+});
+// Smooth reveal on scroll
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; }});
+}, { threshold: 0.15 });
+document.querySelectorAll('.feature-card, .step-card, .type-card').forEach(el => {
+    el.style.opacity = '0'; el.style.transform = 'translateY(30px)'; el.style.transition = 'all 0.6s ease';
+    observer.observe(el);
+});
+
+// Check if user is already logged in to customize CTA links
+document.addEventListener('DOMContentLoaded', () => {
+    const session = getSession();
+    if (session) {
+        const navCta = document.querySelector('.nav-cta');
+        if (navCta) {
+            navCta.href = 'dashboard.html';
+            navCta.innerHTML = 'Dashboard &rarr;';
+        }
+        const ctas = document.querySelectorAll('.btn-hero.primary');
+        ctas.forEach(cta => {
+            cta.href = 'dashboard.html';
+            cta.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg> Pergi ke Dashboard';
+        });
+    }
+});
+</script>
+
+</body>
+</html>

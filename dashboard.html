@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dashboard Voting - Lihat semua voting aktif dan mulai berpartisipasi.">
+    <title>Dashboard - E-Voting Sekolah Digital</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%237096d1'/><path d='M8 16l4 4 12-12' stroke='white' stroke-width='3' fill='none' stroke-linecap='round'/></svg>">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+<div class="animated-bg"></div>
+<nav id="navbar"></nav>
+
+<div class="dashboard-layout">
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-logo-mini">
+            <div class="logo-box">
+                <svg width="18" height="18" viewBox="0 0 40 40" fill="none">
+                    <path d="M8 20l8 8 16-16" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            E-Voting
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="sidebar-section">
+                <div class="sidebar-label">Menu</div>
+                <button class="sidebar-link active" data-target="dashboard">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+                        <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+                    </svg>
+                    Dashboard
+                </button>
+                <button class="sidebar-link" onclick="navigateTo('voting.html')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+                    </svg>
+                    Voting Aktif
+                </button>
+                <button class="sidebar-link" onclick="navigateTo('riwayat.html')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                    Riwayat
+                </button>
+            </div>
+            <div class="sidebar-section">
+                <div class="sidebar-label">Akun</div>
+                <button class="sidebar-link" onclick="navigateTo('profil.html')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>
+                    </svg>
+                    Profil
+                </button>
+                <button class="sidebar-link danger" data-target="logout">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/>
+                        <polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+                    </svg>
+                    Logout
+                </button>
+            </div>
+        </nav>
+
+        <!-- Sidebar user card -->
+        <div class="sidebar-user" id="sidebarUser"></div>
+    </aside>
+
+    <!-- Mobile sidebar toggle -->
+    <button class="sidebar-toggle" id="sidebarToggle" aria-label="Buka menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+    </button>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main-content">
+
+        <!-- Greeting -->
+        <div class="dashboard-header">
+            <h1 class="greeting" id="greeting">Selamat Datang!</h1>
+            <p class="greeting-sub">Pilih voting di bawah untuk berpartisipasi dalam keputusan sekolah.</p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="quick-links">
+            <button class="quick-link" onclick="navigateTo('voting.html')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                Voting Aktif
+            </button>
+            <button class="quick-link" onclick="navigateTo('riwayat.html')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                Riwayat
+            </button>
+            <button class="quick-link" onclick="navigateTo('profil.html')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                Profil Saya
+            </button>
+            <button class="quick-link" onclick="toggleHelpModal()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                Bantuan
+            </button>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-row-4">
+            <div class="stat-card">
+                <div class="stat-icon blue">📊</div>
+                <div>
+                    <div class="stat-value" id="statsTotal">0</div>
+                    <div class="stat-label">Total Voting</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green">✅</div>
+                <div>
+                    <div class="stat-value" id="statsDone">0</div>
+                    <div class="stat-label">Sudah Dipilih</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon orange">⏳</div>
+                <div>
+                    <div class="stat-value" id="statsRemaining">0</div>
+                    <div class="stat-label">Belum Dipilih</div>
+                </div>
+            </div>
+            <div class="progress-card">
+                <div class="progress-ring-wrap">
+                    <svg width="80" height="80" viewBox="0 0 80 80">
+                        <circle class="progress-ring-bg" cx="40" cy="40" r="33"/>
+                        <circle class="progress-ring-fill" cx="40" cy="40" r="33"
+                            id="progressRing"
+                            style="stroke-dasharray:207.35;stroke-dashoffset:207.35"/>
+                    </svg>
+                    <div class="progress-pct" id="progressPct">0%</div>
+                </div>
+                <div class="progress-card-info">
+                    <h4>Progres Voting</h4>
+                    <p>Partisipasi keseluruhan kamu</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="activity-card">
+            <div class="activity-card-header">
+                <h3>📋 Aktivitas Terakhir</h3>
+                <span class="view-all" onclick="navigateTo('riwayat.html')">Lihat Semua →</span>
+            </div>
+            <div id="recentActivity"></div>
+        </div>
+
+        <!-- Voting Section -->
+        <div class="section-bar">
+            <h2>🗳️ Voting Tersedia</h2>
+        </div>
+
+        <!-- Toolbar -->
+        <div class="toolbar">
+            <div class="search-box">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                <input type="text" id="searchVoting" placeholder="Cari voting...">
+            </div>
+            <div class="filter-group">
+                <button class="filter-btn active" data-filter="semua">Semua</button>
+                <button class="filter-btn" data-filter="belum">Belum Dipilih</button>
+                <button class="filter-btn" data-filter="sudah">Sudah Dipilih</button>
+            </div>
+        </div>
+
+        <!-- Voting Grid -->
+        <div class="voting-grid" id="votingGrid"></div>
+
+    </main>
+</div>
+
+<!-- Firebase App & Realtime Database SDKs (Compat version) -->
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+<script src="js/firebase-init.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,391 @@
+/* ============================================
+   VOTING.CSS — Kandidat, Modal & Sukses Page
+   ============================================ */
+
+/* ===== Page Layout ===== */
+.voting-page {
+    padding-top: 64px;
+    min-height: 100vh;
+}
+.voting-container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 28px 24px 80px;
+}
+
+/* ===== Header ===== */
+.voting-header { margin-bottom: 32px; }
+.back-link {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 12px; font-weight: 600;
+    color: var(--text-secondary);
+    padding: 8px 14px; border-radius: 20px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    margin-bottom: 18px; cursor: pointer;
+    transition: var(--transition);
+}
+.back-link:hover { color: var(--primary); border-color: var(--primary); background: var(--primary-100); }
+.voting-header h1 {
+    font-size: 26px; font-weight: 800; color: var(--text);
+    margin-bottom: 6px; line-height: 1.25;
+    background: linear-gradient(135deg, var(--text) 50%, var(--primary-dark));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+.voting-header p { font-size: 14px; color: var(--text-secondary); margin-bottom: 14px; }
+.voting-instruction {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 13px 16px; border-radius: 10px;
+    background: var(--primary-100);
+    color: var(--primary-dark);
+    font-size: 13px; line-height: 1.5;
+    border: 1px solid rgba(37,99,235,0.15);
+}
+.voting-instruction svg { flex-shrink: 0; margin-top: 1px; }
+
+/* ===== Kandidat Grid ===== */
+.kandidat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 20px;
+}
+
+/* ===== Kandidat Card ===== */
+.kandidat-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(10px);
+    border: 1.5px solid var(--border);
+    border-radius: 20px; overflow: hidden;
+    transition: var(--transition);
+    animation: fadeInUp 0.5s ease forwards;
+    opacity: 0; position: relative;
+    display: flex; flex-direction: column;
+}
+.kandidat-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 48px rgba(37,99,235,0.12);
+    border-color: var(--primary-light);
+}
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Nomor urut badge */
+.kandidat-number {
+    position: absolute; top: 14px; left: 14px;
+    width: 34px; height: 34px; border-radius: 9px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white; font-size: 15px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 2;
+    box-shadow: 0 4px 12px rgba(37,99,235,0.35);
+}
+
+/* Photo */
+.kandidat-photo-wrap {
+    width: 100%; height: 240px; overflow: hidden;
+    background: linear-gradient(135deg, var(--primary-100), var(--primary-light));
+    position: relative;
+}
+.kandidat-photo {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.5s ease;
+}
+.kandidat-card:hover .kandidat-photo { transform: scale(1.04); }
+
+/* Photo overlay gradient */
+.kandidat-photo-wrap::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 60px;
+    background: linear-gradient(to top, var(--bg-card) 0%, transparent 100%);
+}
+
+/* Info */
+.kandidat-info {
+    padding: 18px 20px 20px; flex: 1;
+    display: flex; flex-direction: column;
+}
+.kandidat-nama {
+    font-size: 18px; font-weight: 800; color: var(--text);
+    margin-bottom: 6px; line-height: 1.2;
+}
+.kandidat-kelas {
+    display: inline-block;
+    padding: 3px 11px; border-radius: 20px;
+    background: var(--primary-100); color: var(--primary);
+    font-size: 11px; font-weight: 700;
+    margin-bottom: 14px;
+}
+
+/* Visi Misi */
+.kandidat-visi, .kandidat-misi { margin-bottom: 12px; }
+.kandidat-visi h4, .kandidat-misi h4 {
+    font-size: 10px; font-weight: 800;
+    color: var(--text-muted);
+    text-transform: uppercase; letter-spacing: 0.8px;
+    margin-bottom: 5px;
+}
+.kandidat-visi p {
+    font-size: 12px; color: var(--text-secondary);
+    line-height: 1.6;
+}
+.kandidat-misi ul { padding: 0; }
+.kandidat-misi li {
+    font-size: 12px; color: var(--text-secondary);
+    line-height: 1.6; padding-left: 16px; position: relative;
+}
+.kandidat-misi li::before {
+    content: ''; position: absolute;
+    left: 0; top: 7px;
+    width: 5px; height: 5px;
+    border-radius: 50%; background: var(--primary);
+}
+
+/* Pilih button */
+.btn-pilih {
+    width: 100%; margin-top: auto;
+    padding: 13px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white; border-radius: 12px;
+    font-size: 13px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; gap: 7px;
+    transition: var(--transition);
+    box-shadow: 0 4px 14px rgba(37,99,235,0.25);
+    border: none; cursor: pointer;
+}
+.btn-pilih:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(37,99,235,0.4);
+}
+.btn-pilih:active { transform: translateY(0); }
+
+/* ===== Modal Konfirmasi ===== */
+.modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: 2000;
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px;
+    opacity: 0; visibility: hidden;
+    transition: all 0.3s ease;
+}
+.modal-overlay.show { opacity: 1; visibility: visible; }
+
+.modal-card {
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border);
+    border-radius: 24px; padding: 36px 32px;
+    max-width: 400px; width: 100%;
+    text-align: center;
+    transform: scale(0.9) translateY(16px);
+    transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+}
+.modal-overlay.show .modal-card {
+    transform: scale(1) translateY(0);
+}
+
+[data-theme="dark"] .modal-card { background: rgba(30,41,59,0.98); }
+
+.modal-icon-wrap {
+    width: 52px; height: 52px; border-radius: 14px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 18px;
+    box-shadow: 0 8px 20px rgba(37,99,235,0.3);
+}
+
+.modal-card h3 {
+    font-size: 20px; font-weight: 800;
+    color: var(--text); margin-bottom: 4px;
+}
+.modal-sub {
+    font-size: 13px; color: var(--text-secondary);
+    margin-bottom: 20px;
+}
+
+.modal-candidate {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 16px; border-radius: 12px;
+    background: var(--primary-100);
+    border: 1px solid rgba(37,99,235,0.15);
+    text-align: left; margin-bottom: 16px;
+}
+.modal-photo {
+    width: 52px; height: 52px; border-radius: 12px;
+    object-fit: cover; flex-shrink: 0;
+    border: 2px solid white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+.modal-name {
+    font-size: 15px; font-weight: 700; color: var(--text);
+}
+
+.modal-warn {
+    font-size: 12px; color: var(--warning);
+    margin-bottom: 24px; line-height: 1.5;
+    padding: 10px 12px; border-radius: 8px;
+    background: var(--warning-light);
+    border: 1px solid rgba(245,158,11,0.2);
+}
+
+.modal-actions { display: flex; gap: 10px; }
+.modal-actions button {
+    flex: 1; padding: 12px; border-radius: 12px;
+    font-size: 13px; font-weight: 700;
+    transition: var(--transition); cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    border: none;
+}
+.btn-cancel {
+    background: var(--bg);
+    color: var(--text-secondary);
+    border: 1.5px solid var(--border) !important;
+}
+.btn-cancel:hover { background: var(--border); color: var(--text); }
+.btn-confirm {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    box-shadow: 0 4px 14px rgba(37,99,235,0.3);
+}
+.btn-confirm:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,99,235,0.4); }
+
+/* ===== Sukses Page ===== */
+.sukses-page {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px;
+}
+.sukses-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    padding: 56px 44px;
+    max-width: 460px; width: 100%;
+    text-align: center;
+    box-shadow: 0 32px 80px rgba(37,99,235,0.1);
+    animation: fadeInUp 0.6s ease;
+}
+
+.sukses-check {
+    width: 96px; height: 96px; margin: 0 auto 28px;
+}
+.checkmark-circle {
+    stroke: var(--success); fill: none; stroke-width: 2;
+    stroke-dasharray: 300; stroke-dashoffset: 300;
+    animation: circleAnim 0.7s ease forwards;
+}
+.checkmark-check {
+    stroke: var(--success); fill: none;
+    stroke-width: 3; stroke-linecap: round; stroke-linejoin: round;
+    stroke-dasharray: 50; stroke-dashoffset: 50;
+    animation: checkAnim 0.4s 0.6s ease forwards;
+}
+@keyframes circleAnim { to { stroke-dashoffset: 0; } }
+@keyframes checkAnim  { to { stroke-dashoffset: 0; } }
+
+.sukses-card h1 {
+    font-size: 28px; font-weight: 800; margin-bottom: 8px;
+    background: linear-gradient(135deg, var(--success), #16a34a);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+.sukses-card > p { color: var(--text-secondary); font-size: 14px; margin-bottom: 6px; }
+.sukses-detail {
+    font-size: 12px; color: var(--text-muted);
+    margin-bottom: 32px; line-height: 1.6;
+    padding: 12px 16px; border-radius: 10px;
+    background: var(--success-light);
+    border: 1px solid rgba(34,197,94,0.15);
+}
+
+.btn-dashboard {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 13px 28px; border-radius: 12px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white; font-size: 14px; font-weight: 700;
+    box-shadow: 0 4px 20px rgba(37,99,235,0.3);
+    transition: var(--transition); border: none; cursor: pointer;
+}
+.btn-dashboard:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(37,99,235,0.4); }
+
+/* Confetti */
+.confetti-container {
+    position: fixed; inset: 0;
+    pointer-events: none; z-index: 0; overflow: hidden;
+}
+.confetti {
+    position: absolute; width: 9px; height: 9px;
+    border-radius: 2px; top: -10px;
+    animation: confettiFall linear forwards;
+}
+@keyframes confettiFall {
+    0%   { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+}
+
+/* ===== Voting List page (voting.html) ===== */
+.vlist-page { padding-top: 64px; min-height: 100vh; }
+.vlist-container { max-width: 800px; margin: 0 auto; padding: 28px 24px 80px; }
+.vlist-header { margin-bottom: 24px; }
+.vlist-header h1 {
+    font-size: 24px; font-weight: 800; color: var(--text);
+    background: linear-gradient(135deg, var(--text), var(--primary-dark));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text; margin-bottom: 4px;
+}
+.vlist-header p { font-size: 13px; color: var(--text-secondary); }
+.vlist-item {
+    background: var(--bg-card);
+    backdrop-filter: blur(10px);
+    border: 1.5px solid var(--border);
+    border-radius: 14px; padding: 18px 20px;
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 12px; transition: var(--transition);
+    cursor: pointer;
+}
+.vlist-item:hover { transform: translateX(4px); box-shadow: var(--shadow); border-color: rgba(37,99,235,.2); }
+.vlist-item.voted { border-color: var(--success-light); }
+.vlist-icon { font-size: 24px; flex-shrink: 0; }
+.vlist-info { flex: 1; min-width: 0; }
+.vlist-title { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.vlist-meta { font-size: 11px; color: var(--text-muted); display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.vlist-action { flex-shrink: 0; }
+.btn-vote-now {
+    padding: 9px 18px; border-radius: 20px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white; font-size: 12px; font-weight: 700;
+    border: none; cursor: pointer; transition: var(--transition);
+}
+.btn-vote-now:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(37,99,235,.3); }
+.btn-vote-done {
+    padding: 9px 18px; border-radius: 20px;
+    background: var(--success-light); color: var(--success);
+    font-size: 12px; font-weight: 700; border: none; cursor: default;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+    .voting-page, .vlist-page {
+        padding-top: 16px !important;
+    }
+    .voting-container, .vlist-container { 
+        padding: 20px 16px 130px !important; 
+    }
+    .voting-header h1 { font-size: 20px; }
+    .kandidat-grid { grid-template-columns: 1fr; }
+    .kandidat-photo-wrap { height: 200px; }
+    .sukses-card { padding: 36px 22px; margin-bottom: 80px; }
+    .sukses-card h1 { font-size: 22px; }
+    .modal-card { padding: 28px 20px; }
+    .modal-actions { flex-direction: column; }
+    .vlist-item { flex-wrap: wrap; row-gap: 12px; }
+    .vlist-action { width: 100%; }
+    .btn-vote-now, .btn-vote-done { width: 100%; text-align: center; }
+}

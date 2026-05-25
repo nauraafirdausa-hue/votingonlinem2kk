@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Profil siswa - Sistem E-Voting Sekolah Digital.">
+    <title>Profil - E-Voting Sekolah Digital</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%237096d1'/><path d='M8 16l4 4 12-12' stroke='white' stroke-width='3' fill='none' stroke-linecap='round'/></svg>">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <style>
+        .profil-wrap { max-width: 660px; }
+
+        .profil-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: 20px; overflow: hidden;
+        }
+        .profil-cover {
+            height: 130px;
+            background: linear-gradient(135deg, var(--primary) 0%, #7c3aed 50%, var(--accent) 100%);
+            position: relative;
+        }
+        .profil-cover-pattern {
+            position: absolute; inset: 0;
+            opacity: 0.15;
+            background-image: radial-gradient(circle at 1px 1px, white 1px, transparent 0);
+            background-size: 28px 28px;
+        }
+        .profil-avatar-wrap {
+            position: absolute; bottom: -40px; left: 28px;
+            width: 80px; height: 80px; border-radius: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border: 4px solid var(--bg-card);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 32px; font-weight: 800; color: white;
+            box-shadow: 0 8px 24px rgba(37,99,235,.25);
+        }
+        .profil-body { padding: 52px 28px 28px; }
+        .profil-name { font-size: 20px; font-weight: 800; color: var(--text); margin-bottom: 2px; }
+        .profil-role { font-size: 12px; color: var(--text-muted); margin-bottom: 20px; display: flex; align-items: center; gap: 6px; }
+        .profil-role::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--success); }
+
+        .profil-badges { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 24px; }
+        .profil-badge {
+            padding: 5px 14px; border-radius: 20px;
+            font-size: 11px; font-weight: 700;
+            background: var(--primary-100); color: var(--primary);
+        }
+
+        .profil-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
+        .profil-item {
+            background: var(--bg); border: 1px solid var(--border);
+            border-radius: 12px; padding: 14px 16px;
+            transition: var(--transition);
+        }
+        .profil-item:hover { border-color: var(--primary-light); transform: translateY(-1px); }
+        .profil-item-label {
+            font-size: 10px; font-weight: 800; color: var(--text-muted);
+            text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 5px;
+        }
+        .profil-item-value { font-size: 14px; font-weight: 700; color: var(--text); }
+
+        .btn-logout-full {
+            width: 100%; padding: 13px; border-radius: 12px;
+            background: var(--danger-light); color: var(--danger);
+            font-size: 13px; font-weight: 700;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            border: 1.5px solid rgba(239,68,68,.2);
+            transition: var(--transition); cursor: pointer;
+        }
+        .btn-logout-full:hover { background: var(--danger); color: white; border-color: var(--danger); }
+
+        @media(max-width:600px) {
+            .profil-grid { grid-template-columns: 1fr; }
+            .profil-body { padding: 52px 18px 22px; }
+        }
+    </style>
+</head>
+<body>
+<div class="animated-bg"></div>
+<nav id="navbar"></nav>
+
+<div class="dashboard-layout">
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-logo-mini">
+            <div class="logo-box">
+                <svg width="18" height="18" viewBox="0 0 40 40" fill="none">
+                    <path d="M8 20l8 8 16-16" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            E-Voting
+        </div>
+        <nav class="sidebar-nav">
+            <div class="sidebar-section">
+                <div class="sidebar-label">Menu</div>
+                <button class="sidebar-link" onclick="navigateTo('dashboard.html')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                    Dashboard
+                </button>
+                <button class="sidebar-link" onclick="navigateTo('voting.html')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    Voting Aktif
+                </button>
+                <button class="sidebar-link" onclick="navigateTo('riwayat.html')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    Riwayat
+                </button>
+            </div>
+            <div class="sidebar-section">
+                <div class="sidebar-label">Akun</div>
+                <button class="sidebar-link active">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    Profil
+                </button>
+                <button class="sidebar-link danger" onclick="logout()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                    Logout
+                </button>
+            </div>
+        </nav>
+        <div class="sidebar-user" id="sidebarUser"></div>
+    </aside>
+
+    <button class="sidebar-toggle" id="sidebarToggle">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+
+    <main class="main-content">
+        <div class="dashboard-header">
+            <h1 class="greeting">👤 Profil Saya</h1>
+            <p class="greeting-sub">Informasi akun dan riwayat partisipasi voting kamu.</p>
+        </div>
+
+        <div class="profil-wrap">
+            <div class="profil-card">
+                <div class="profil-cover">
+                    <div class="profil-cover-pattern"></div>
+                    <div class="profil-avatar-wrap" id="profilAvatar">A</div>
+                </div>
+                <div class="profil-body">
+                    <div class="profil-name" id="profilNama">—</div>
+                    <div class="profil-role" id="profilRole">Siswa Aktif</div>
+
+                    <div class="profil-badges" id="profilBadges"></div>
+
+                    <div class="profil-grid">
+                        <div class="profil-item">
+                            <div class="profil-item-label">Nomor Induk Siswa</div>
+                            <div class="profil-item-value" id="profilNIS">—</div>
+                        </div>
+                        <div class="profil-item">
+                            <div class="profil-item-label">Kelas</div>
+                            <div class="profil-item-value" id="profilKelas">—</div>
+                        </div>
+                        <div class="profil-item">
+                            <div class="profil-item-label">Voting Diikuti</div>
+                            <div class="profil-item-value" id="profilVoted">—</div>
+                        </div>
+                        <div class="profil-item">
+                            <div class="profil-item-label">Login Terakhir</div>
+                            <div class="profil-item-value" id="profilLogin">—</div>
+                        </div>
+                    </div>
+
+                    <button class="btn-logout-full" onclick="logout()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                        Keluar dari Akun
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    var session = cekLogin();
+    if (!session) return;
+    renderNavbar();
+
+    // Sidebar user card
+    var su = document.getElementById('sidebarUser');
+    if (su) su.innerHTML = '<div class="sidebar-avatar">' + session.nama.charAt(0) + '</div><div><div class="sidebar-user-name">' + session.nama + '</div><div class="sidebar-user-class">' + session.kelas + '</div></div>';
+
+    // Sidebar toggle
+    var stgl = document.getElementById('sidebarToggle');
+    var sb = document.getElementById('sidebar');
+    if (stgl && sb) {
+        stgl.addEventListener('click', function() { sb.classList.toggle('open'); });
+        document.addEventListener('click', function(e) {
+            if (!sb.contains(e.target) && !stgl.contains(e.target)) sb.classList.remove('open');
+        });
+    }
+
+    // Fill profile
+    document.getElementById('profilAvatar').textContent = session.nama.charAt(0);
+    document.getElementById('profilNama').textContent = session.nama;
+    document.getElementById('profilRole').textContent = 'Siswa Aktif · ' + session.kelas;
+    document.getElementById('profilNIS').textContent = session.nis;
+    document.getElementById('profilKelas').textContent = session.kelas;
+
+    // Count votes
+    var voted = 0;
+    dataVoting.forEach(function(v) { if (sudahVoting(v.id)) voted++; });
+    document.getElementById('profilVoted').textContent = voted + ' / ' + dataVoting.length + ' Voting';
+
+    // Login time
+    var lt = new Date(session.loginTime);
+    document.getElementById('profilLogin').textContent = lt.toLocaleString('id-ID', {day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+
+    // Badges
+    var badges = ['🎓 Siswa Aktif'];
+    if (voted > 0) badges.push('🗳️ ' + voted + ' Voting');
+    if (voted === dataVoting.length) badges.push('⭐ Partisipan Penuh');
+    document.getElementById('profilBadges').innerHTML = badges.map(function(b) {
+        return '<span class="profil-badge">' + b + '</span>';
+    }).join('');
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pilih kandidat - E-Voting Sekolah Digital. Lihat profil dan pilih kandidat favoritmu.">
+    <title>Pilih Kandidat - E-Voting Sekolah Digital</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%237096d1'/><path d='M8 16l4 4 12-12' stroke='white' stroke-width='3' fill='none' stroke-linecap='round'/></svg>">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/voting.css">
+</head>
+<body>
+<div class="animated-bg"></div>
+<nav id="navbar"></nav>
+
+<div class="voting-page">
+    <div class="voting-container">
+
+        <!-- Back + Header -->
+        <div class="voting-header">
+            <button class="back-link" id="backBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+                </svg>
+                Kembali ke Dashboard
+            </button>
+            <h1 id="votingTitle">Memuat...</h1>
+            <p id="votingSubtitle"></p>
+            <div class="voting-instruction">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+                Klik <strong>"Pilih Kandidat"</strong> pada kartu kandidat pilihanmu, lalu konfirmasi.
+                Pilihan <strong>tidak dapat diubah</strong> setelah dikonfirmasi.
+            </div>
+        </div>
+
+        <!-- Kandidat Grid -->
+        <div class="kandidat-grid" id="kandidatGrid">
+            <!-- Filled by voting.js -->
+        </div>
+
+    </div>
+</div>
+
+<!-- Modal Konfirmasi -->
+<div class="modal-overlay" id="confirmModal">
+    <div class="modal-card">
+        <div class="modal-icon-wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5">
+                <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+        </div>
+        <h3>Konfirmasi Pilihan</h3>
+        <p class="modal-sub">Apakah kamu yakin memilih kandidat ini?</p>
+        <div class="modal-candidate">
+            <img src="" alt="Foto kandidat" class="modal-photo" id="modalPhoto">
+            <div class="modal-name" id="modalName"></div>
+        </div>
+        <p class="modal-warn">⚠️ Pilihan ini <strong>tidak dapat diubah</strong> setelah dikonfirmasi.</p>
+        <div class="modal-actions">
+            <button class="btn-cancel" id="btnBatal">Batal</button>
+            <button class="btn-confirm" id="btnKonfirmasi">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+                </svg>
+                Ya, Saya Pilih!
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Firebase App & Realtime Database SDKs (Compat version) -->
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+<script src="js/firebase-init.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/voting.js"></script>
+</body>
+</html>
